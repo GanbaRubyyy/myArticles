@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>发烧试音碟清单 · 音乐类型与测试分类</title>
+<style>
+  :root{
+    --bg:#faf8f4; --card:#ffffff; --ink:#24211d; --sub:#6b645b; --line:#e8e2d8;
+    --gold:#a8792e; --gold-soft:#f6efe0; --sp:#1db954; --yt:#e62117; --accent:#7a4b2a;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    line-height:1.65;font-size:15px}
+  .wrap{max-width:1180px;margin:0 auto;padding:36px 28px 70px}
+  header{position:relative;border-bottom:2px solid var(--gold);padding-bottom:22px;margin-bottom:30px}
+  .kicker{color:var(--gold);font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+  h1{margin:8px 0 6px;font-size:31px;letter-spacing:.02em}
+  .lead{color:var(--sub);font-size:15px;max-width:860px}
+  .badges{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+  .badge{background:var(--gold-soft);color:var(--accent);border:1px solid #ead9b8;
+    border-radius:20px;padding:3px 12px;font-size:12px;font-weight:600}
+  h2{font-size:21px;margin:38px 0 14px;padding-left:12px;border-left:4px solid var(--gold)}
+  h2 small{color:var(--sub);font-weight:400;font-size:13px;margin-left:10px}
+  .group{margin-bottom:18px}
+  .gtitle{display:flex;align-items:baseline;gap:12px;margin-bottom:9px}
+  .gtitle span{font-weight:700;font-size:16px;color:var(--accent)}
+  .gtitle small{color:var(--sub);font-size:12.5px}
+  .gcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
+  .gcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .ghead{font-size:13.5px;margin-bottom:4px}
+  .gbody{font-size:12.5px;color:var(--sub)}
+  .chip{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:8px;
+    padding:5px 10px;margin:0 6px 6px 0;font-size:13px;text-decoration:none;color:var(--ink);transition:.15s}
+  .chip:hover{border-color:var(--gold);background:var(--gold-soft)}
+  .chip b{color:var(--gold);margin-right:4px}
+  .tgroup{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:12px}
+  .ttitle{font-weight:700;font-size:16px;color:var(--accent)}
+  .tmetrics{color:var(--sub);font-size:13px;margin:4px 0 10px}
+  .tmetrics b{color:var(--ink)}
+  .tchips{margin-bottom:8px}
+  .ttip{font-size:12.5px;color:var(--sub);background:#fbf9f5;border-left:3px solid var(--gold-soft);padding:7px 12px;border-radius:0 6px 6px 0}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  thead th{background:#f3ede2;color:var(--accent);font-size:13px;text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+  tbody td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top;font-size:13.5px}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr.warn{background:#fffaf2}
+  .num{font-weight:700;color:var(--gold);font-size:15px;width:34px}
+  .art{font-weight:600}
+  .alb{color:var(--accent);font-weight:600}
+  .lab{color:var(--sub);font-size:12px;margin-top:2px}
+  .track{color:var(--sub);font-size:12px;margin-top:4px}
+  .links{display:flex;flex-wrap:wrap;gap:6px}
+  .btn{display:inline-block;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:600;
+    text-decoration:none;color:#fff;white-space:nowrap;transition:.15s}
+  .btn.sp{background:var(--sp)} .btn.sp:hover{filter:brightness(.92)}
+  .btn.yt{background:var(--yt)} .btn.yt:hover{filter:brightness(.92)}
+  .na{color:#bbb}
+  .remark{color:var(--gold);font-size:11.5px;margin-top:5px}
+  .note{margin-top:26px;background:#fbf7ee;border:1px solid #ead9b8;border-radius:10px;padding:16px 20px;font-size:13px;color:#5c5348}
+  .note b{color:var(--accent)}
+  .note ul{margin:8px 0 0;padding-left:20px}
+  .note li{margin:4px 0}
+  a{color:var(--accent)}
+  @media print{body{background:#fff}.btn{color:#fff !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    thead th{background:#f3ede2 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kicker">Audiophile Reference Collection</div>
+  <h1>12 张经典发烧试音碟 · 汇总清单</h1>
+  <div class="lead">源自「高档音响试机清单」的一组公认发烧碟（Audiophile / 天碟），来自 Chesky、RealTime、Sheffield Lab、Opus 3、Reference Recordings、Verve、Hearts of Space 等名厂，覆盖人声、爵士、古典爆棚、蓝调民谣与氛围/打击乐。以下按<strong>音乐类型</strong>与<strong>音响测试用途</strong>两个维度分类，并附 Spotify / YouTube 在线试听入口。</div>
+  <div class="badges">
+    <span class="badge">共 12 张 · 11 张已核实</span>
+    <span class="badge">5 大音乐类型</span>
+    <span class="badge">5 类试音维度</span>
+    <span class="badge">Spotify + YouTube 直达</span>
+  </div>
+</header>
+
+<h2>一、按音乐类型分类 <small>同类唱片便于横向对比录音风格</small></h2>
+<div class="group"><div class="gtitle"><span>爵士 / 爵士人声</span><small>侧重：结像、乐器分离、现场临场感</small></div><div class="gcards"><div class="gcard"><div class="ghead"><a class="chip" href="#a2"><b>02</b> Bill Berry &amp; His Ellington All-Stars / Earl &quot;Fatha&quot; Hines · 《For Duke &amp; Fatha》</a></div><div class="gbody">爵士现场结像、铜管与钢琴的层次定位、动态</div></div><div class="gcard"><div class="ghead"><a class="chip" href="#a5"><b>05</b> Ella Fitzgerald · 《Clap Hands, Here Comes Charlie!》</a></div><div class="gbody">人声质感与口型、爵士三重奏/乐队结像、自然度</div></div><div class="gcard"><div class="ghead"><a class="chip" href="#a9"><b>09</b> Benny Waters feat. Björn Milder · 《Live at the Pawnshop》</a></div><div class="gbody">爵士俱乐部现场结像、乐器定位、空间残响与临场感</div></div></div></div><div class="group"><div class="gtitle"><span>人声 / 唱作人 / 流行</span><small>侧重：人声口型、空气感、空间与动态</small></div><div class="gcards"><div class="gcard"><div class="ghead"><a class="chip" href="#a1"><b>01</b> Livingston Taylor · 《Ink》</a></div><div class="gbody">人声结像、口型大小、空间感与录音空气感</div></div><div class="gcard"><div class="ghead"><a class="chip" href="#a6"><b>06</b> Clair Marlo · 《Let It Go》</a></div><div class="gbody">人声与空间感、动态对比、低频控制</div></div><div class="gcard"><div class="ghead"><a class="chip" href="#a11"><b>11</b> Janis Ian · 《Breaking Silence》</a></div><div class="gbody">人声动态、低频质感、无压缩录制下的瞬态</div></div></div></div><div class="group"><div class="gtitle"><span>古典 / 声乐 / 管弦</span><small>侧重：高频线性、动态余量、爆棚与声场</small></div><div class="gcards"><div class="gcard"><div class="ghead"><a class="chip" href="#a3"><b>03</b> Edita Gruberová · 《The Anniversary Concert (25 Years on Stage)》</a></div><div class="gbody">女高音极限高频、厅堂残响、空间纵深与线性</div></div><div class="gcard"><div class="ghead"><a class="chip" href="#a10"><b>10</b> Eiji Oue · 《Mephisto &amp; Co.》</a></div><div class="gbody">动态与爆棚、低频冲击、瞬态与大规模声场</div></div></div></div><div class="group"><div class="gtitle"><span>蓝调 / 民谣 / 灵乐</span><small>侧重：中频厚度、原声乐器音色与自然度</small></div><div class="gcards"><div class="gcard"><div class="ghead"><a class="chip" href="#a7"><b>07</b> Hans Theessink · 《Call Me》</a></div><div class="gbody">低频与音色、木吉他/滑棒质感、乐器分离与空气感</div></div><div class="gcard"><div class="ghead"><a class="chip" href="#a8"><b>08</b> Cyndee Peters &amp; Eric Bibb · 《A Collection of Cyndee Peters &amp; Eric Bibb》</a></div><div class="gbody">人声自然度、吉他音色、近距离拾音的空间感</div></div></div></div><div class="group"><div class="gtitle"><span>氛围 / 世界音乐 / 打击乐</span><small>侧重：低频下潜、极动态、包围感与瞬态</small></div><div class="gcards"><div class="gcard"><div class="ghead"><a class="chip" href="#a4"><b>04</b> Michael Stearns · 《The Lost World》</a></div><div class="gbody">低频下潜、极动态、声场规模与包围感</div></div><div class="gcard"><div class="ghead"><a class="chip" href="#a12"><b>12</b> 标题存疑 · 《打击乐 / 世界音乐类发烧碟》</a></div><div class="gbody">打击乐瞬态、鼓点定位与动态（推测）</div></div></div></div>
+
+<h2>二、按音响测试用途分类 <small>按你想考察的器材能力选碟</small></h2>
+<div class="tgroup">
+      <div class="ttitle">人声与空间感</div>
+      <div class="tmetrics"><b>考察指标：</b>口型大小、结像、空气感、厅堂混响、齿音是否顺滑</div>
+      <div class="tchips"><a class="chip" href="#a1"><b>01</b> Livingston Taylor · 《Ink》</a><a class="chip" href="#a3"><b>03</b> Edita Gruberová · 《The Anniversary Concert (25 Years on Stage)》</a><a class="chip" href="#a5"><b>05</b> Ella Fitzgerald · 《Clap Hands, Here Comes Charlie!》</a><a class="chip" href="#a6"><b>06</b> Clair Marlo · 《Let It Go》</a><a class="chip" href="#a11"><b>11</b> Janis Ian · 《Breaking Silence》</a></div>
+      <div class="ttip">试音方法：先听人声是否「贴脸」或「虚胖」，口型与歌手距离是否稳定，尾音残响能否自然散开。</div>
+    </div><div class="tgroup">
+      <div class="ttitle">动态与爆棚（大动态 / 低频冲击）</div>
+      <div class="tmetrics"><b>考察指标：</b>瞬态、最大不失真声压、低频下潜与控制力</div>
+      <div class="tchips"><a class="chip" href="#a10"><b>10</b> Eiji Oue · 《Mephisto &amp; Co.》</a><a class="chip" href="#a4"><b>04</b> Michael Stearns · 《The Lost World》</a></div>
+      <div class="ttip">试音方法：《红魔鬼》与《失落的世界》是最考验功放余量与音箱低频控制的两张；开大音量听是否发浑、压缩或破音。</div>
+    </div><div class="tgroup">
+      <div class="ttitle">低频与音色质感</div>
+      <div class="tmetrics"><b>考察指标：</b>贝斯线条、鼓皮弹性、木吉他/滑棒与铜管音色</div>
+      <div class="tchips"><a class="chip" href="#a7"><b>07</b> Hans Theessink · 《Call Me》</a><a class="chip" href="#a4"><b>04</b> Michael Stearns · 《The Lost World》</a></div>
+      <div class="ttip">试音方法：听低频是否有层次而非一团轰鸣，原声吉他拨弦的木头味与拨片质感是否还原。</div>
+    </div><div class="tgroup">
+      <div class="ttitle">爵士现场结像与定位</div>
+      <div class="tmetrics"><b>考察指标：</b>乐器左右定位、前后纵深、现场氛围与临场感</div>
+      <div class="tchips"><a class="chip" href="#a2"><b>02</b> Bill Berry &amp; His Ellington All-Stars / Earl &quot;Fatha&quot; Hines · 《For Duke &amp; Fatha》</a><a class="chip" href="#a9"><b>09</b> Benny Waters feat. Björn Milder · 《Live at the Pawnshop》</a><a class="chip" href="#a5"><b>05</b> Ella Fitzgerald · 《Clap Hands, Here Comes Charlie!》</a></div>
+      <div class="ttip">试音方法：闭眼能否「数」出每件乐器的位置，现场录音的房间感与观众氛围是否自然。</div>
+    </div><div class="tgroup">
+      <div class="ttitle">打击乐瞬态与定位</div>
+      <div class="tmetrics"><b>考察指标：</b>鼓点起落速度、瞬态冲刺、定位精度（存疑碟供参考）</div>
+      <div class="tchips"><a class="chip" href="#a12"><b>12</b> 标题存疑 · 《打击乐 / 世界音乐类发烧碟》</a></div>
+      <div class="ttip">试音方法：第 12 张未能核实确切专辑名，仅按画面乐器类型推测，不作试音依据。</div>
+    </div>
+
+<h2>三、完整清单与在线链接 <small>点击专辑名可回看上方分类卡片</small></h2>
+<table>
+  <thead><tr><th>#</th><th>艺人 / 专辑 / 厂牌</th><th>音乐类型</th><th>主要测试用途与代表曲目</th><th>在线试听</th></tr></thead>
+  <tbody><tr>
+      <td class="num">01</td>
+      <td><div class="art">Livingston Taylor（利文斯顿·泰勒）</div><div class="alb">《Ink（印记）》</div><div class="lab">Chesky Records · 1997</div></td>
+      <td>人声 / 唱作人（Folk-Pop Vocal）</td>
+      <td>人声结像、口型大小、空间感与录音空气感<div class="track">(《Isn&#x27;t She Lovely》《First Time Love》— 24bit/96kHz 录制，Chesky 标志性近距人声拾音)</div></td>
+      <td><div class="links"><a class="btn sp" href="https://open.spotify.com/search/Livingston%20Taylor%20Ink%20Chesky" target="_blank" rel="noopener">Spotify 搜索</a> <a class="btn yt" href="https://www.youtube.com/results?search_query=Livingston%20Taylor%20Ink%20Chesky" target="_blank" rel="noopener">YouTube 搜索</a></div><div class="remark">已核实艺人页与曲目</div></td>
+    </tr><tr>
+      <td class="num">02</td>
+      <td><div class="art">Bill Berry &amp; His Ellington All-Stars / Earl &quot;Fatha&quot; Hines</div><div class="alb">《For Duke &amp; Fatha（致敬艾灵顿公爵与法萨·海因斯，两碟合一）》</div><div class="lab">RealTime 24K Gold Disc Series · 1995</div></td>
+      <td>爵士（大乐队 / 钢琴）</td>
+      <td>爵士现场结像、铜管与钢琴的层次定位、动态<div class="track">(24K 金碟直刻，现场感强，考验乐器分离度与瞬态)</div></td>
+      <td><div class="links"><a class="btn sp" href="https://open.spotify.com/search/Bill%20Berry%20For%20Duke%20Earl%20Hines%20RealTime" target="_blank" rel="noopener">Spotify 搜索</a> <a class="btn yt" href="https://www.youtube.com/results?search_query=Bill%20Berry%20For%20Duke%20Earl%20Hines%20RealTime" target="_blank" rel="noopener">YouTube 搜索</a></div><div class="remark">封面为双专辑合一版</div></td>
+    </tr><tr>
+      <td class="num">03</td>
+      <td><div class="art">Edita Gruberová（艾迪塔·葛贝洛娃，花腔女高音）</div><div class="alb">《The Anniversary Concert (25 Years on Stage)（登台25周年纪念音乐会）》</div><div class="lab">Nightingale Classics · 1993</div></td>
+      <td>古典（歌剧咏叹调 / 花腔女高音）</td>
+      <td>女高音极限高频、厅堂残响、空间纵深与线性<div class="track">(东京三得利音乐厅现场实况；花腔高音不刺耳、不压缩，测高频顺滑与动态余量)</div></td>
+      <td><div class="links"><a class="btn sp" href="https://open.spotify.com/search/Edita%20Gruberova%20The%20Anniversary%20Concert%2025%20Years%20on%20Stage" target="_blank" rel="noopener">Spotify 搜索</a> <a class="btn yt" href="https://www.youtube.com/results?search_query=Edita%20Gruberova%20The%20Anniversary%20Concert%2025%20Years%20on%20Stage" target="_blank" rel="noopener">YouTube 搜索</a></div><div class="remark">已通过 Discogs 核实曲目</div></td>
+    </tr><tr>
+      <td class="num">04</td>
+      <td><div class="art">Michael Stearns</div><div class="alb">《The Lost World（失落的世界）》</div><div class="lab">Hearts of Space / Fathom · 1995</div></td>
+      <td>氛围 / 世界音乐（Tribal Ambient）</td>
+      <td>低频下潜、极动态、声场规模与包围感<div class="track">(《Volcano》《St. Francis》《Lost World Theme》— 哥斯达黎加火山实地采音，鼓声如恐龙脚步，低频与空间震撼)</div></td>
+      <td><div class="links"><a class="btn sp" href="https://open.spotify.com/search/Michael%20Stearns%20The%20Lost%20World" target="_blank" rel="noopener">Spotify 搜索</a> <a class="btn yt" href="https://www.youtube.com/results?search_query=Michael%20Stearns%20The%20Lost%20World" target="_blank" rel="noopener">YouTube 搜索</a></div><div class="remark">FIM/LIM DXD 银碟复刻常见</div></td>
+    </tr><tr>
+      <td class="num">05</td>
+      <td><div class="art">Ella Fitzgerald（艾拉·菲茨杰拉德）</div><div class="alb">《Clap Hands, Here Comes Charlie!》</div><div class="lab">Verve · 1961（AP 24K 金碟 / Extended Edition）</div></td>
+      <td>爵士人声（Jazz Vocal）</td>
+      <td>人声质感与口型、爵士三重奏/乐队结像、自然度<div class="track">(《Cry Me a River》《Stella by Starlight》《&#x27;Round Midnight》— 经典爵士人声标杆，测人声密度与高频光泽)</div></td>
+      <td><div class="links"><a class="btn sp" href="https://open.spotify.com/album/4YX3TiDvOmcTVsE1peCdto" target="_blank" rel="noopener">Spotify 专辑</a> <a class="btn yt" href="https://www.youtube.com/results?search_query=Ella%20Fitzgerald%20Clap%20Hands%20Here%20Comes%20Charlie" target="_blank" rel="noopener">YouTube 搜索</a></div><div class="remark">Spotify 专辑直链已核实</div></td>
+    </tr><tr>
+      <td class="num">06</td>
+      <td><div class="art">Clair Marlo</div><div class="alb">《Let It Go》</div><div class="lab">Sheffield Lab（The Audiophile Reference Series）· 1989 / 1996 24K金碟</div></td>
+      <td>人声 / 流行爵士（Vocal Pop · Yacht Rock）</td>
+      <td>人声与空间感、动态对比、低频控制<div class="track">(《&#x27;Til They Take My Heart Away》《Without Me》《Lonely Nights》— Doug Sax 母带，Sheffield Lab 试音名盘)</div></td>
+      <td><div class="links"><a class="btn sp" href="https://open.spotify.com/search/Clair%20Marlo%20Let%20It%20Go%20Sheffield%20Lab" target="_blank" rel="noopener">Spotify 搜索</a> <a class="btn yt" href="https://www.youtube.com/results?search_query=Clair%20Marlo%20Let%20It%20Go%20Sheffield%20Lab" target="_blank" rel="noopener">YouTube 搜索</a></div><div class="remark">已通过 Discogs 核实曲目</div></td>
+    </tr><tr>
+      <td class="num">07</td>
+      <td><div class="art">Hans Theessink（汉斯·西辛克）</div><div class="alb">《Call Me》</div><div class="lab">Blue Groove / Minor Music · 1992</div></td>
+      <td>蓝调 / 民谣（Country &amp; Delta Blues）</td>
+      <td>低频与音色、木吉他/滑棒质感、乐器分离与空气感<div class="track">(《Call Me》《Late Last Night》《Sail On》— Maceo Parker、Garth Hudson 等助阵，原声蓝调录音范本)</div></td>
+      <td><div class="links"><a class="btn sp" href="https://open.spotify.com/search/Hans%20Theessink%20Call%20Me" target="_blank" rel="noopener">Spotify 搜索</a> <a class="btn yt" href="https://www.youtube.com/results?search_query=Hans%20Theessink%20Call%20Me" target="_blank" rel="noopener">YouTube 搜索</a></div><div class="remark">已通过 Discogs 核实曲目</div></td>
+    </tr><tr>
+      <td class="num">08</td>
+      <td><div class="art">Cyndee Peters &amp; Eric Bibb</div><div class="alb">《A Collection of Cyndee Peters &amp; Eric Bibb》</div><div class="lab">Opus 3 · 1991</div></td>
+      <td>民谣 / 灵乐（Folk · Gospel）</td>
+      <td>人声自然度、吉他音色、近距离拾音的空间感<div class="track">(Opus 3 瑞典发烧名厂，以自然无染的现场录音著称，测中频厚度与人声亲和力)</div></td>
+      <td><div class="links"><a class="btn sp" href="https://open.spotify.com/search/Cyndee%20Peters%20Eric%20Bibb%20Opus%203" target="_blank" rel="noopener">Spotify 搜索</a> <a class="btn yt" href="https://www.youtube.com/results?search_query=Cyndee%20Peters%20Eric%20Bibb%20Opus%203" target="_blank" rel="noopener">YouTube 搜索</a></div><div class="remark">已检索到厂牌资料</div></td>
+    </tr><tr>
+      <td class="num">09</td>
+      <td><div class="art">Benny Waters feat. Björn Milder</div><div class="alb">《Live at the Pawnshop（当铺现场）》</div><div class="lab">Opus 3 · 1999（1976 年录音）</div></td>
+      <td>爵士（萨克斯 / 单簧管现场）</td>
+      <td>爵士俱乐部现场结像、乐器定位、空间残响与临场感<div class="track">(1976 年斯德哥尔摩现场，老派吹奏乐器的质感与房间里的人群氛围)</div></td>
+      <td><div class="links"><a class="btn sp" href="https://open.spotify.com/search/Benny%20Waters%20Live%20at%20the%20Pawnshop%20Opus%203" target="_blank" rel="noopener">Spotify 搜索</a> <a class="btn yt" href="https://www.youtube.com/results?search_query=Benny%20Waters%20Live%20at%20the%20Pawnshop%20Opus%203" target="_blank" rel="noopener">YouTube 搜索</a></div><div class="remark">已核实厂牌与录音年份</div></td>
+    </tr><tr>
+      <td class="num">10</td>
+      <td><div class="art">Eiji Oue（大植英次）/ Minnesota Orchestra（明尼苏达管弦乐团）</div><div class="alb">《Mephisto &amp; Co.（国内俗称「红魔鬼」）》</div><div class="lab">Reference Recordings · 1998（HDCD）</div></td>
+      <td>古典（管弦爆棚 / 魔鬼主题名曲）</td>
+      <td>动态与爆棚、低频冲击、瞬态与大规模声场<div class="track">(《梅菲斯特圆舞曲》《荒山之夜》《魔法师的弟子》《骷髅之舞》— 试功率、试大动态与低频控制的终极考卷)</div></td>
+      <td><div class="links"><a class="btn sp" href="https://open.spotify.com/album/2NdzGOQZHPJkzwoOb1glJW" target="_blank" rel="noopener">Spotify 专辑</a> <a class="btn yt" href="https://www.youtube.com/results?search_query=Eiji%20Oue%20Minnesota%20Orchestra%20Mephisto%20and%20Co" target="_blank" rel="noopener">YouTube 搜索</a></div><div class="remark">Spotify 专辑直链已核实</div></td>
+    </tr><tr>
+      <td class="num">11</td>
+      <td><div class="art">Janis Ian（珍妮丝·伊恩）</div><div class="alb">《Breaking Silence（再会）》</div><div class="lab">Morgan Creek / Columbia · 1992（Analogue Productions 24K 金碟复刻）</div></td>
+      <td>民谣 / 唱作人（Folk Rock · Vocal）</td>
+      <td>人声动态、低频质感、无压缩录制下的瞬态<div class="track">(《All Roads to the River》《This House》— 全程未用合成器/压限器，被音响厂商长期用作试机碟)</div></td>
+      <td><div class="links"><a class="btn sp" href="https://open.spotify.com/search/Janis%20Ian%20Breaking%20Silence" target="_blank" rel="noopener">Spotify 搜索</a> <a class="btn yt" href="https://www.youtube.com/results?search_query=Janis%20Ian%20Breaking%20Silence" target="_blank" rel="noopener">YouTube 搜索</a></div><div class="remark">已核实曲目与试音用途</div></td>
+    </tr><tr class="warn">
+      <td class="num">12</td>
+      <td><div class="art">标题存疑（艺术字，疑似 &quot;ZARS / ZARZ&quot;）</div><div class="alb">《打击乐 / 世界音乐类发烧碟（未核实确切名称）》</div><div class="lab">厂牌徽标为圆形「R」（未核实）</div></td>
+      <td>打击乐 / 世界音乐（存疑）</td>
+      <td>打击乐瞬态、鼓点定位与动态（推测）<div class="track">(画面为非洲鼓、手鼓、陶罐等打击乐器静物；公开资料未能锁定确切专辑，故不臆测链接)</div></td>
+      <td><div class="links"><span class="na">—</span></div><div class="remark">⚠ 未能核实，不提供搜索链接，避免误导</div></td>
+    </tr></tbody>
+</table>
+
+<div class="note">
+  <b>关于在线链接的说明</b>
+  <ul>
+    <li>标注「Spotify 专辑」的是已核实的<strong>精确专辑直链</strong>（Ella Fitzgerald《Clap Hands, Here Comes Charlie!》、大植英次《Mephisto &amp; Co.》）；其余「Spotify 搜索 / YouTube 搜索」为<strong>官方搜索直达入口</strong>，点击即可定位到对应艺人与专辑，避免失效或编造具体视频 ID。</li>
+    <li>这些唱片多为 1961–1999 年的老录音，部分发烧版本（24K 金碟、SACD、HDCD、DXD 银碟）为实体收藏版，流媒体上常见的是再版或扩展版，音质与实体碟有差异；追求极限音质仍建议听原版实体或高解析文件。</li>
+    <li>第 12 张封面标题为高度风格化的艺术字，反复检索未能锁定可信的官方条目，故如实标注存疑、<strong>不提供链接</strong>，不做臆测。</li>
+  </ul>
+</div>
+</div>
+</body>
+</html>
