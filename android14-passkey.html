@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>国行安卓（Android 14+）Passkey 弹不出来 · 修复笔记</title>
+<meta name="description" content="国行安卓 Android 14+ 系统 credential_service 为空导致 Google 通行密钥（Passkey）无法弹出，用 Shizuku + aShell You 写入 Google Credential Manager 服务的完整修复步骤，无需 Root。">
+<style>
+  :root{
+    --bg:#faf8f4; --card:#ffffff; --ink:#24211d; --sub:#6b645b; --line:#e8e2d8;
+    --gold:#a8792e; --gold-soft:#f6efe0; --accent:#7a4b2a;
+    --green:#2f7d4f; --green-soft:#eaf3ec; --amber:#b06a12; --amber-soft:#fdf3e2;
+    --code-bg:#26221d; --code-ink:#eee6da;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    line-height:1.72;font-size:15.5px}
+  .wrap{max-width:860px;margin:0 auto;padding:32px 24px 80px}
+  nav.top{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12.5px;margin-bottom:24px;color:var(--sub)}
+  nav.top a{text-decoration:none;font-weight:600;color:var(--accent)}
+
+  header{border-bottom:2px solid var(--gold);padding-bottom:20px;margin-bottom:26px}
+  .kicker{color:var(--gold);font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+  h1{margin:8px 0 8px;font-size:28px;line-height:1.35;letter-spacing:.01em}
+  .lead{color:var(--sub);font-size:15px;margin:0}
+  .badges{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+  .badge{background:var(--gold-soft);color:var(--accent);border:1px solid #ead9b8;
+    border-radius:20px;padding:3px 12px;font-size:12px;font-weight:600}
+  .meta{margin-top:12px;color:var(--sub);font-size:12.5px}
+  .meta b{color:var(--ink);font-weight:600}
+
+  h2{font-size:20px;margin:40px 0 12px;padding-left:12px;border-left:4px solid var(--gold);scroll-margin-top:16px}
+  h2 small{color:var(--sub);font-weight:400;font-size:13px;margin-left:8px}
+  h3{font-size:15.5px;margin:22px 0 8px;color:var(--accent)}
+  p{margin:10px 0}
+  ul,ol{margin:10px 0;padding-left:22px}
+  li{margin:5px 0}
+  code{background:#f1ece2;border:1px solid var(--line);border-radius:5px;padding:1px 5px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;color:#5a4326}
+
+  .toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:0 0 8px;font-size:13.5px}
+  .toc b{display:block;font-size:12px;letter-spacing:.12em;color:var(--gold);margin-bottom:6px;text-transform:uppercase}
+  .toc ol{margin:0;padding-left:20px;columns:2;column-gap:28px}
+  .toc li{margin:3px 0}
+  .toc a{color:var(--ink);text-decoration:none}
+  .toc a:hover{color:var(--accent);text-decoration:underline}
+
+  .note,.warn{background:#fbf7ee;border:1px solid #ead9b8;border-left:4px solid var(--gold);
+    border-radius:8px;padding:14px 18px;margin:16px 0;font-size:14px;color:#5c5348}
+  .warn{background:var(--amber-soft);border-color:#f0dcc0;border-left-color:var(--amber)}
+  .warn strong,.note strong{color:var(--accent)}
+  .warn .t{color:var(--amber);font-weight:700;display:block;margin-bottom:4px}
+  .ok{background:var(--green-soft);border:1px solid #cfe3d4;border-left:4px solid var(--green);
+    border-radius:8px;padding:14px 18px;margin:16px 0;font-size:14px}
+
+  .step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px 20px 16px;margin:16px 0 20px}
+  .step .num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;
+    background:var(--gold);color:#fff;font-size:12.5px;font-weight:700;margin-right:8px;vertical-align:2px}
+
+  .codeblock{background:var(--code-bg);border-radius:10px;margin:12px 0;overflow:hidden}
+  .codebar{display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:7px 12px;border-bottom:1px solid #3a332a;color:#a4977f;font-size:11.5px;letter-spacing:.06em}
+  .codebar button{background:#3c352c;color:#dccdb6;border:1px solid #4d4438;border-radius:6px;
+    padding:2px 9px;font-size:11px;cursor:pointer;font-family:inherit;transition:.15s}
+  .codebar button:hover{background:#4a4136;color:#fff2dc}
+  pre{background:none;color:var(--code-ink);border-radius:0;
+    padding:13px 15px;margin:0;overflow-x:auto;white-space:pre-wrap;word-break:break-word;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.8px;line-height:1.62;tab-size:2}
+  pre code{background:none;border:none;padding:0;color:inherit;font-size:inherit;white-space:inherit}
+  .cmd-note{font-size:12.5px;color:var(--sub);margin-top:-4px}
+
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);
+    border-radius:10px;overflow:hidden;font-size:13.5px;margin:14px 0}
+  thead th{background:#f3ede2;color:var(--accent);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);font-size:13px}
+  tbody td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  tbody tr:last-child td{border-bottom:none}
+
+  .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:18px 0}
+  figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
+  figure img{width:100%;height:auto;border-radius:8px;border:1px solid var(--line);display:block}
+  figcaption{font-size:12px;color:var(--sub);margin-top:8px;text-align:center}
+
+  .apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:14px 0}
+  .app{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .app .name{font-weight:700;color:var(--accent);font-size:15px}
+  .app .desc{font-size:13px;color:var(--sub);margin:4px 0 8px}
+  .app a{font-size:12.5px;word-break:break-all}
+
+  .checklist{list-style:none;padding-left:0}
+  .checklist li{padding-left:24px;position:relative}
+  .checklist li::before{content:"✓";position:absolute;left:2px;color:var(--green);font-weight:700}
+
+  footer{margin-top:44px;border-top:1px solid var(--line);padding-top:18px;font-size:13px;color:var(--sub)}
+  footer a{color:var(--accent)}
+  @media (max-width:640px){
+    .wrap{padding:22px 16px 60px}
+    h1{font-size:22px}
+    .toc ol{columns:1}
+    body{font-size:15px}
+  }
+  @media print{
+    body{background:#fff}
+    .codeblock{background:#f4f1ea;border:1px solid #ddd}
+    .codebar{display:none}
+    pre{color:#2b2620}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="top">
+  <a href="./index.html">← 返回文章目录</a>
+  <span>myArticles · GanbaRubyyy</span>
+</nav>
+
+<header>
+  <div class="kicker">Android · Credential Manager</div>
+  <h1>国行安卓（Android 14+）Passkey 弹不出来的修复办法</h1>
+  <p class="lead">在 Chrome 里保存通行密钥（Passkey）完全无弹窗、App 里提示「无通行密钥应用」，根源是国行系统把 <code>credential_service</code> 留空了。用 Shizuku 给终端一次 shell 权限，两条 <code>settings</code> 命令指向 Google 的 Credential Manager 服务即可修好——<strong>不需要 Root</strong>，重启依然有效。</p>
+  <div class="badges">
+    <span class="badge">无需 Root</span>
+    <span class="badge">Android 14 / 15 / 16</span>
+    <span class="badge">Shizuku + aShell You</span>
+    <span class="badge">核心只有 2 条命令</span>
+  </div>
+  <div class="meta">原文：NodeSeek · <b>bigcow</b> ｜ 本文按原文整理、补图与排错说明</div>
+</header>
+
+<div class="toc">
+  <b>本文导航</b>
+  <ol>
+    <li><a href="#s0">三句话结论</a></li>
+    <li><a href="#s1">症状与根本原因</a></li>
+    <li><a href="#s2">准备工作</a></li>
+    <li><a href="#s3">第一步：无线调试启动 Shizuku</a></li>
+    <li><a href="#s4">第二步：aShell You 连上 Shizuku</a></li>
+    <li><a href="#s5">第三步：检查当前配置</a></li>
+    <li><a href="#s6">第四步：写入 Google 通行密钥服务</a></li>
+    <li><a href="#s7">第五步：验证是否生效</a></li>
+    <li><a href="#s8">注意事项与排错</a></li>
+    <li><a href="#s9">附：自动检测全部凭据服务</a></li>
+  </ol>
+</div>
+
+<h2 id="s0">三句话结论 <small>急用可直接看这里</small></h2>
+<div class="ok">
+  <strong>1.</strong> 用 Shizuku 的无线调试启动拿到 shell 权限，aShell You 选「本地 ADB → Shizuku」进终端，<code>id</code> 回显 <code>uid=2000(shell)</code> 才算成功。<br>
+  <strong>2.</strong> 执行下面两条命令，把 <code>credential_service</code> 指到 Google Play 服务里的 Passkey 组件。<br>
+  <strong>3.</strong> 强行停止 Chrome 再打开，去 <a href="https://webauthn.io" target="_blank" rel="noopener">webauthn.io</a> 点 Register，能弹出 Google 密码管理器的保存框就是修好了。
+</div>
+
+<pre data-copy="1"><code>settings put secure credential_service "com.google.android.gms/com.google.android.gms.auth.api.credentials.credman.service.PasswordAndPasskeyService"
+settings put secure credential_service_primary "com.google.android.gms/com.google.android.gms.auth.api.credentials.credman.service.PasswordAndPasskeyService"</code></pre>
+
+<h2 id="s1">症状与根本原因 <small>先确认自己是不是这个问题</small></h2>
+
+<div class="warn">
+  <span class="t">典型症状</span>
+  <ul>
+    <li>在 Chrome 里保存 Passkey / AgeKey 时<strong>完全无弹窗、直接卡死</strong>，再点一次提示「已有请求正在处理中」。</li>
+    <li>在 Telegram 等 App 里提示<strong>「无通行密钥应用」</strong>。</li>
+    <li>系统里明明登录着 Google 账号、也装了 Google Play 服务，就是叫不出任何保存 / 填充界面。</li>
+  </ul>
+</div>
+
+<h3>根本原因</h3>
+<p>Android 14 及以上把通行密钥从「密码与账号」里独立出来，交给 <strong>Credential Manager（凭据管理器）</strong>统一负责。系统通过两个安全设置项决定由谁来接管：</p>
+<table>
+  <thead><tr><th>配置项</th><th>作用</th><th>国行常见值</th></tr></thead>
+  <tbody>
+    <tr><td><code>credential_service</code></td><td>可用的凭据提供方清单（可用 <code>:</code> 分隔多个）</td><td><code>null</code></td></tr>
+    <tr><td><code>credential_service_primary</code></td><td>默认弹出的主提供方</td><td><code>null</code></td></tr>
+  </tbody>
+</table>
+<p>国行系统（小米 MIUI / 澎湃 OS 等）即便开启了 Google 基础服务，这两项默认仍为空，系统找不到接管的应用，自然弹不出保存框。修复思路就是<strong>用 shell 权限手动把这两项指向 Google 的服务</strong>——只是改系统设置项，不动系统分区，也不需要 Root。</p>
+
+<h2 id="s2">准备工作 <small>两个 App + 四项检查</small></h2>
+<div class="apps">
+  <div class="app">
+    <div class="name">Shizuku</div>
+    <div class="desc">提供 shell 权限的「授权分发器」，通过无线调试自行启动。装好后本机就能用 ADB 级权限。</div>
+    <a href="https://github.com/RikkaApps/Shizuku/releases/latest" target="_blank" rel="noopener">GitHub Releases</a> ·
+    <a href="https://shizuku.rikka.app/zh-hans/" target="_blank" rel="noopener">官网</a> · Google Play 也有
+  </div>
+  <div class="app">
+    <div class="name">aShell You</div>
+    <div class="desc">轻量终端 App，可直接借用 Shizuku 的权限跑 <code>settings</code>、<code>cmd</code> 等命令。</div>
+    <a href="https://github.com/DP-Hridayan/aShellYou/releases" target="_blank" rel="noopener">GitHub Releases</a>
+  </div>
+</div>
+
+<ul class="checklist">
+  <li>手机已设置<strong>锁屏密码 / 指纹</strong>（保存 Passkey 时系统要验证身份）。</li>
+  <li>已登录 <strong>Google 账号</strong>，并装好 Google Play 服务。</li>
+  <li>手机能连 <strong>Wi-Fi</strong>：无线调试（配对）需要。</li>
+  <li>已能看到<strong>开发者选项</strong>：设置 → 关于手机 → 连续点击「版本号」直到提示已进入开发者模式。</li>
+</ul>
+
+<h2 id="s3">第一步：通过无线调试启动 Shizuku</h2>
+<div class="step">
+  <h3><span class="num">1</span>打开无线调试</h3>
+  <p>开发者选项里打开「<strong>无线调试</strong>」（不同系统可能叫「无线调试 / 通过 WLAN 调试」）。</p>
+
+  <h3><span class="num">2</span>国行手机先把通知样式改成「原生」</h3>
+  <p>配对时要靠通知栏输入配对码，国行系统的通知样式会让这个输入框弹不出来。小米 / 澎湃 OS：<strong>设置 → 通知与状态栏 → 通知样式 → 原生样式</strong>；其他品牌在通知设置里找类似选项。</p>
+
+  <h3><span class="num">3</span>配对</h3>
+  <p>打开 Shizuku，点「通过无线调试启动」区域的 <strong>配对</strong>，按提示点开通知输入配对码。配对码在<strong>开发者选项 → 无线调试 → 使用配对码配对设备</strong>里，建议分屏一边看码一边输。</p>
+
+  <h3><span class="num">4</span>启动</h3>
+  <p>配对成功后回到 Shizuku 点 <strong>启动</strong>，首页显示「Shizuku 正在运行」即可。</p>
+  <div class="note"><strong>每次重启手机后</strong>：Shizuku 需要重新启动一次——打开无线调试，进 Shizuku 点「启动」就行，<strong>不用重新配对</strong>。</div>
+</div>
+
+<h2 id="s4">第二步：在 aShell You 里连上 Shizuku</h2>
+<div class="step">
+  <h3><span class="num">1</span>授权 aShell You</h3>
+  <p>在 Shizuku 的「已授权应用」里打开 aShell You 的开关（首次打开 aShell You 时也会弹窗申请，允许即可），然后<strong>彻底退出并重开</strong> aShell You。</p>
+
+  <h3><span class="num">2</span>选「本地 ADB」</h3>
+  <p>打开 aShell You，点 <strong>本地ADB</strong>（下面标着 Shizuku、此设备）。</p>
+
+  <h3><span class="num">3</span>侧边栏里选 Shizuku 模式</h3>
+  <p>进入终端界面后，点左上角<strong>三条杠</strong>打开侧边栏，点「<strong>本地ADB模式</strong>」展开，在「普通终端 / Shizuku / Root / TCP&nbsp;/&nbsp;IP」里选 <strong>Shizuku</strong>。侧边栏顶部会显示已连接的设备和 Shizuku 标记，选对了再关掉侧边栏。</p>
+
+  <h3><span class="num">4</span>校验权限</h3>
+  <p>输入 <code>id</code> 回车，确认输出为 <code>uid=2000(shell)</code>。</p>
+  <pre data-copy="1"><code>id
+# 期望输出：uid=2000(shell) gid=2000(shell) ...</code></pre>
+  <div class="warn"><span class="t">走错路的表现</span>如果后续命令报 <code>Permission Denial</code> 且显示 <code>uid=10xxx</code>，说明命令没走上 Shizuku 权限，回第 1 步重新授权并重启 aShell You。</div>
+</div>
+
+<div class="figs">
+  <figure><img src="./assets/ashell-home.jpg" alt="aShell You 主界面：本地ADB、通过 OTG 的 ADB、无线ADB" loading="lazy"><figcaption>aShell You 主界面：点「本地ADB」</figcaption></figure>
+  <figure><img src="./assets/ashell-sidebar.jpg" alt="侧边栏显示已连接的设备与 Shizuku 标记" loading="lazy"><figcaption>侧边栏：顶部显示设备与 Shizuku 标记</figcaption></figure>
+  <figure><img src="./assets/ashell-localadb.jpg" alt="本地ADB模式中选中 Shizuku" loading="lazy"><figcaption>本地ADB模式：选 Shizuku</figcaption></figure>
+</div>
+
+<h2 id="s5">第三步：检查当前配置 <small>可选，但能确认问题</small></h2>
+<p>在终端里执行：</p>
+<pre data-copy="1"><code>settings get secure credential_service
+settings get secure credential_service_primary</code></pre>
+<p>两条都返回 <code>null</code>，即可确认就是本文说的问题。</p>
+
+<h2 id="s6">第四步：写入 Google 通行密钥服务</h2>
+<p>直接执行以下两条命令，无报错即成功：</p>
+<pre data-copy="1"><code>settings put secure credential_service "com.google.android.gms/com.google.android.gms.auth.api.credentials.credman.service.PasswordAndPasskeyService"
+settings put secure credential_service_primary "com.google.android.gms/com.google.android.gms.auth.api.credentials.credman.service.PasswordAndPasskeyService"</code></pre>
+<p class="cmd-note">两条命令的内容一样：第一条写「可用清单」，第二条写「主服务」。注意是 <code>put secure</code>，引号别丢，路径里的 <code>com.google.android.gms</code> 出现两次（包名 / 组件名）。</p>
+
+<h2 id="s7">第五步：验证是否生效</h2>
+<ol>
+  <li>如果之前 Chrome 已经卡在「已有请求正在处理中」，先去应用管理里把 Chrome <strong>强行停止</strong>，再重新打开。</li>
+  <li>打开 Telegram → 设置 → 隐私和安全 → 通行密钥；或用 Chrome 打开 <a href="https://webauthn.io" target="_blank" rel="noopener">webauthn.io</a> 点 Register 测试。</li>
+  <li>能正常弹出 <strong>Google 密码管理器</strong>的保存框（配合指纹 / 锁屏密码验证），就是修复成功。</li>
+</ol>
+
+<h2 id="s8">注意事项与排错</h2>
+<ul>
+  <li><strong>持久性</strong>：写入后重启手机依然生效；但<strong>系统大版本更新</strong>后偶尔会被重置为 <code>null</code>，届时重新执行第四步的两条命令即可。</li>
+  <li><strong>能触发请求但一直转圈</strong>：确认代理分流规则没有把 Google Play 服务（<code>com.google.android.gms</code>）设为直连；并在应用管理中为 Google Play 服务开启「后台弹出界面」权限，省电策略设为无限制。</li>
+  <li><strong>恢复默认</strong>：如需撤销修改，执行下面两条命令。</li>
+</ul>
+<pre data-copy="1"><code>settings delete secure credential_service
+settings delete secure credential_service_primary</code></pre>
+
+<h2 id="s9">附：自动检测全部凭据服务 <small>装了 Bitwarden / 1Password 再看这节</small></h2>
+<p>上面只写了谷歌一家。如果还装了第三方密码管理器（Bitwarden、1Password 等），用下面这组命令：自动查出本机装了哪些凭据服务、全部写入，主服务仍设为谷歌。</p>
+<div class="warn"><span class="t">必须在同一个终端窗口按顺序执行</span>第 1 条查到的结果存在变量 <code>SVCS</code> 里，关掉窗口就没了。</div>
+
+<h3>第 1 条 · 查本机有哪些凭据服务</h3>
+<pre data-copy="1"><code>SVCS=$(cmd package query-services --components -a android.service.credentials.CredentialProviderService | sed -E 's|^([^/]+)/\.|\1/\1.|' | tr '\n' ':' | sed 's/:$//'); echo "找到:"; echo "$SVCS" | tr ':' '\n'</code></pre>
+<p class="cmd-note">显示为空就是一个都没查到，先确认 Google Play 服务已安装，别继续往下执行。结果里如果有 <code>包名/.</code> 开头的简写（比如谷歌那条），命令已自动展开成全名，不用管。</p>
+
+<h3>第 2 条 · 把查到的全部写入 <code>credential_service</code></h3>
+<pre data-copy="1"><code>settings put secure credential_service "$SVCS"</code></pre>
+
+<h3>第 3 条 · 主服务设为谷歌</h3>
+<pre data-copy="1"><code>settings put secure credential_service_primary "com.google.android.gms/com.google.android.gms.auth.api.credentials.credman.service.PasswordAndPasskeyService"</code></pre>
+
+<h3>第 4 条 · 验证写入结果</h3>
+<pre data-copy="1"><code>settings get secure credential_service
+settings get secure credential_service_primary</code></pre>
+<p>第一条显示的应该是第 1 条查到的全部服务，第二条应该是谷歌那一条；都对得上就是写成功了。对不上或为空，就是没写进去，回第二步检查 Shizuku 权限。确认无误后，强行停止 Chrome 再重新打开，试着保存一个 Passkey 验证。</p>
+
+<h3>想把主服务换成第三方（比如 Bitwarden）</h3>
+<p>主服务只能设一个，就是你想让它默认弹出来保存 / 填充的那个。第 2 条已经把全部提供方都写进去了，所以只需把第 1 条「找到：」里列出的某一条完整复制下来，替换下面命令引号里的内容再执行：</p>
+<pre data-copy="1"><code>settings put secure credential_service_primary "包名/服务名"
+settings get secure credential_service_primary</code></pre>
+<p>第二条显示出来的就是当前主服务，核对是你要的那个即可。想换回谷歌，重新执行上面的第 3 条命令。</p>
+
+<h2>讨论区补充 <small>来自原文评论区的实测情况</small></h2>
+<ul>
+  <li>澎湃 OS 4（Android 17）上同样可用；但 Shizuku 对 Android 17 的兼容还不完整，aShell You 可能连不上，此时改用<strong>电脑 adb</strong> 执行同样的命令。</li>
+  <li>有人在红米机型上遇到装 husi 建不了 VPN、以及小米对第三方凭据管理器的限制问题——写入成功但主服务被系统接管的情况，可复查 <code>credential_service_primary</code> 是否被改回。</li>
+  <li>多位读者反馈「各种试都没用，跟着步骤几分钟弄好了」，症状与本文一致的可直接照做。</li>
+</ul>
+
+<footer>
+  <p>原文出处：<a href="https://www.nodeseek.com/post-1085135-1" target="_blank" rel="noopener">NodeSeek · 修复国行安卓（Android 14+）无法使用 Google 通行密钥（Passkey）无法弹出通行密钥的办法</a>（作者 bigcow，分类「技术」）。本文为存档整理版：重排结构、补入原文配图、补充术语说明与讨论区实测反馈，命令与原文保持一致。</p>
+  <p>风险提示：<code>settings put secure</code> 属于系统级设置，若命令写错（包名 / 组件名拼错）可能导致凭据服务指向不存在的组件，用上面的 <code>settings delete</code> 两条即可还原默认。操作前建议记下当前值。</p>
+</footer>
+</div>
+
+<script>
+document.querySelectorAll('pre[data-copy]').forEach(function(pre){
+  var box  = document.createElement('div'); box.className = 'codeblock';
+  var bar  = document.createElement('div'); bar.className = 'codebar';
+  var lab  = document.createElement('span'); lab.textContent = 'shell';
+  var btn  = document.createElement('button');
+  btn.type = 'button'; btn.textContent = '复制';
+  bar.appendChild(lab); bar.appendChild(btn);
+  pre.parentNode.insertBefore(box, pre);
+  box.appendChild(bar); box.appendChild(pre);
+
+  btn.addEventListener('click', function(){
+    var codeEl = pre.querySelector('code');
+    var txt = codeEl ? codeEl.innerText : pre.innerText;
+    // 去掉示例注释行，复制即可直接执行
+    txt = txt.split('\n').filter(function(l){ return !/^\s*#/.test(l); }).join('\n').trim();
+    var done = function(){ btn.textContent = '已复制 ✓'; setTimeout(function(){ btn.textContent = '复制'; }, 1600); };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(txt).then(done, function(){ fallback(txt, done); });
+    } else { fallback(txt, done); }
+  });
+});
+function fallback(txt, done){
+  var ta = document.createElement('textarea');
+  ta.value = txt;
+  ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); done(); } catch(e) {}
+  document.body.removeChild(ta);
+}
+</script>
+</body>
+</html>
