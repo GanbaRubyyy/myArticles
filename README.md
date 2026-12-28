@@ -14,9 +14,12 @@
 
 | # | 文件 | 文章 | 归档日期 |
 |---|---|---|---|
-| 01 | `android14-passkey.html` | 国行安卓（Android 14+）Passkey 弹不出来的修复办法 —— credential_service 为 null 的成因，Shizuku + aShell You 写入 Google Credential Manager 服务的完整步骤（无需 Root，含排错与批量写入第三方凭据服务） | 2026-12-28 |
-| 02 | `audiophile-test-discs.html` | 12 张经典发烧试音碟汇总清单 —— 按音乐类型 / 试音用途双维度分类，附 Spotify、YouTube 在线试听入口 | 2026-12-27 |
+| 01 | `bookstore-kindle.html` | 博客来二次亏损：为什么没成为华文世界的 Amazon Kindle？—— Business Insider Taiwan（商业周刊）专栏文章**导读版**（作者陈仰圣），含四个核心判断、十年时间线、两种经营范式对比表 | 2026-12-28（原文 2026-06-23） |
+| 02 | `android14-passkey.html` | 国行安卓（Android 14+）Passkey 弹不出来的修复办法 —— credential_service 为 null 的成因，Shizuku + aShell You 写入 Google Credential Manager 服务的完整步骤（无需 Root，含排错与批量写入第三方凭据服务） | 2026-12-28 |
+| 03 | `audiophile-test-discs.html` | 12 张经典发烧试音碟汇总清单 —— 按音乐类型 / 试音用途双维度分类，附 Spotify、YouTube 在线试听入口 | 2026-12-27 |
 | — | `index.html` | 文章目录（首页） | — |
+
+> 第三方媒体文章一律以上述「导读 / 摘要 + 原文链接」形式归档，不逐字转载全文；本站页面中亦标注了内容归属。
 
 ## 其他文件
 
