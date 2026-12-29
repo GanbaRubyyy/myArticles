@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 模型测试评价对照表（2026-12）· 16 款国内外主流模型</title>
+<meta name="description" content="按免费版易用性、敏感内容处理、响应速度与稳定、指令理解力、文件兼容性、GitHub 连接、竞技场排名七个维度，对照 16 款国内外主流 AI 模型的 APP 与网页端支持情况。">
+<style>
+  :root{
+    --bg:#faf8f4; --card:#ffffff; --ink:#24211d; --sub:#6b645b; --line:#e8e2d8;
+    --gold:#a8792e; --gold-soft:#f6efe0; --accent:#7a4b2a;
+    --green:#2f7d4f; --green-soft:#eaf3ec; --amber:#b06a12; --amber-soft:#fdf3e2;
+    --blue:#2f5d7c; --blue-soft:#eaf1f6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    line-height:1.7;font-size:15px}
+  .wrap{max-width:1240px;margin:0 auto;padding:32px 22px 80px}
+  nav.top{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12.5px;margin-bottom:24px;color:var(--sub)}
+  nav.top a{text-decoration:none;font-weight:600;color:var(--accent)}
+
+  header{border-bottom:2px solid var(--gold);padding-bottom:20px;margin-bottom:24px}
+  .kicker{color:var(--gold);font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+  h1{margin:8px 0 10px;font-size:28px;line-height:1.4}
+  .lead{color:var(--sub);font-size:15px;margin:0;max-width:900px}
+  .badges{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+  .badge{background:var(--gold-soft);color:var(--accent);border:1px solid #ead9b8;
+    border-radius:20px;padding:3px 12px;font-size:12px;font-weight:600}
+
+  h2{font-size:19px;margin:38px 0 12px;padding-left:12px;border-left:4px solid var(--gold)}
+  h2 small{color:var(--sub);font-weight:400;font-size:13px;margin-left:8px}
+  p{margin:10px 0}
+  ul,ol{margin:10px 0;padding-left:22px}
+  li{margin:5px 0}
+  code{background:#f1ece2;border:1px solid var(--line);border-radius:5px;padding:1px 5px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;color:#5a4326}
+  a{color:var(--accent)}
+
+  .notice{background:var(--blue-soft);border:1px solid #d3e2ed;border-left:4px solid var(--blue);
+    border-radius:8px;padding:14px 18px;margin:18px 0;font-size:13.5px;color:#3c5566}
+  .notice b{color:var(--blue)}
+  .notice ol,.notice ul{margin:8px 0 0;padding-left:20px}
+
+  .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--sub);margin:10px 0 14px}
+  .legend span b{color:var(--gold)}
+
+  .tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card);
+    -webkit-overflow-scrolling:touch}
+  table.matrix{border-collapse:collapse;width:100%;min-width:1180px;font-size:12.5px;line-height:1.55}
+  table.matrix thead th{background:#f3ede2;color:var(--accent);font-size:12px;font-weight:700;
+    text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+  table.matrix td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  table.matrix tbody tr:last-child td{border-bottom:none}
+  table.matrix tbody tr:hover{background:#fdfbf7}
+  table.matrix .m{font-weight:700;color:var(--accent);font-size:13.5px}
+  table.matrix .v{color:var(--sub);font-size:11.5px;display:block;margin-top:1px}
+  table.matrix .stars{color:var(--gold);letter-spacing:1px;font-size:12px;white-space:nowrap}
+  table.matrix .nt{display:block;color:var(--sub);font-size:11.5px;margin-top:2px;line-height:1.5}
+  table.matrix .col1{min-width:150px}
+  table.matrix .narrow{white-space:nowrap;text-align:center}
+  table.matrix th.col1{position:sticky;left:0;z-index:2}
+  table.matrix td.col1{position:sticky;left:0;background:var(--card);z-index:1;
+    box-shadow:1px 0 0 var(--line)}
+  table.matrix tbody tr:hover td.col1{background:#fdfbf7}
+  tr.group td{background:#fbf7ee !important;color:var(--gold);font-weight:700;font-size:12px;
+    letter-spacing:.1em;padding:8px 10px;border-bottom:1px solid var(--line)}
+  .yes{color:var(--green);font-weight:700}
+  .no{color:#b9b1a4;font-weight:700}
+  .unc{color:var(--amber);font-weight:700}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:14px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .card .t{font-weight:700;color:var(--accent);font-size:14px;margin-bottom:4px}
+  .card .d{font-size:13px;color:var(--sub)}
+  .card .d b{color:var(--ink)}
+
+  table.small{border-collapse:collapse;width:100%;background:var(--card);border:1px solid var(--line);
+    border-radius:10px;overflow:hidden;font-size:13px}
+  table.small th{background:#f3ede2;color:var(--accent);text-align:left;padding:9px 12px;font-size:12px;border-bottom:1px solid var(--line)}
+  table.small td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  table.small tr:last-child td{border-bottom:none}
+
+  footer{margin-top:42px;border-top:1px solid var(--line);padding-top:18px;font-size:12.5px;color:var(--sub)}
+  footer p{margin:6px 0}
+  @media (max-width:640px){
+    .wrap{padding:22px 14px 60px}
+    h1{font-size:22px}
+    body{font-size:14.5px}
+  }
+  @media print{
+    body{background:#fff}
+    .tblwrap{overflow:visible}
+    table.matrix{min-width:0;font-size:10px}
+    table.matrix td.col1,table.matrix th.col1{position:static}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="top">
+  <a href="./index.html">← 返回文章目录</a>
+  <span>myArticles · GanbaRubyyy</span>
+</nav>
+
+<header>
+  <div class="kicker">AI 选型 · 评测对照表</div>
+  <h1>AI 模型测试评价对照表（2026 年 12 月）</h1>
+  <p class="lead">按你定的七个维度——免费版易用性、敏感内容处理、响应速度与稳定、指令理解力、文件兼容性、GitHub 连接、竞技场排名——横向对照 16 款国内外主流模型，并补上「有没有 APP / 网页端」这一硬条件。表格可直接横向滑动查看。</p>
+  <div class="badges">
+    <span class="badge">16 款模型</span>
+    <span class="badge">7 个评价维度</span>
+    <span class="badge">APP / 网页端</span>
+    <span class="badge">核验日期 2026-12-29</span>
+  </div>
+</header>
+
+<div class="notice">
+  <b>怎么看这张表（重要）</b>
+  <ol>
+    <li><b>★ 是定性评分，不是实测数据。</b>免费额度、APP/网页端、GitHub 连接属于事实列，按厂商页面核对；速度、指令理解、敏感处理属于体验判断，综合公开评测与用户反馈给出，可能出现 ±1 星分歧。</li>
+    <li><b>竞技场排名只给档位与能交叉验证的分数区间。</b>官方榜（lmarena.ai）本次抓取被拒（503），第三方聚合站彼此矛盾（同一模型被排到 #1 与 #5），所以不确定的名次我标「未核实」，不编具体数字。</li>
+    <li><b>版本号按 2026 年 12 月的主力版本记录</b>，模型迭代以周计，看表时请以厂商页面为准；标「未核到版本」的是只核到产品、没核到最新型号。</li>
+  </ol>
+</div>
+
+<div class="legend">
+  <span><b>★★★★★</b> 优秀</span>
+  <span><b>★★★☆</b> 良好</span>
+  <span><b>★★</b> 一般 / 受限明显</span>
+  <span><b>★</b> 明显短板</span>
+  <span><b>未核实</b> 无可靠公开数据</span>
+</div>
+
+<h2>一、总览对照表 <small>国内在上、国外在下，两段都按综合印象排序</small></h2>
+<div class="tblwrap">
+<table class="matrix">
+  <thead>
+    <tr>
+      <th class="col1">模型 / 产品</th>
+      <th>免费版易用性</th>
+      <th>敏感内容处理</th>
+      <th>响应速度与稳定</th>
+      <th>指令理解力</th>
+      <th>文件兼容性</th>
+      <th>GitHub 连接</th>
+      <th>竞技场排名</th>
+      <th class="narrow">APP</th>
+      <th class="narrow">网页端</th>
+    </tr>
+  </thead>
+  <tbody>
+
+    <tr class="group"><td colspan="10">国内阵营</td></tr>
+
+    <tr>
+      <td class="col1"><span class="m">豆包 Doubao</span><span class="v">字节跳动 · Seed 系</span></td>
+      <td><span class="stars">★★★★★</span><span class="nt">基础功能几乎全免费，无订阅墙；会员只解锁更高配额</span></td>
+      <td><span class="stars">★★</span><span class="nt">国内合规最严一档，时政与医疗类收口快，创作边界窄</span></td>
+      <td><span class="stars">★★★★★</span><span class="nt">国内机房，首字延迟低，连续使用最稳</span></td>
+      <td><span class="stars">★★★★</span><span class="nt">中文长文与改写强；超多步指令弱于 GPT / Claude</span></td>
+      <td><span class="stars">★★★★☆</span><span class="nt">PDF / Word / PPT / Excel / 图片 / 音视频，可出图和表格</span></td>
+      <td><span class="stars">★</span><span class="nt">无原生连接器，需走 API 自建</span></td>
+      <td><span class="stars">第二梯队</span><span class="nt">中文榜靠前，英文文本榜名次偏低；未核实具体名次</span></td>
+      <td class="narrow"><span class="yes">有</span></td>
+      <td class="narrow"><span class="yes">有</span></td>
+    </tr>
+
+    <tr>
+      <td class="col1"><span class="m">DeepSeek</span><span class="v">深度求索 · V4.1-Flash（免费）/ V4 Pro</span></td>
+      <td><span class="stars">★★★★★</span><span class="nt">消费端没有付费套餐，联网、文件、深度思考全免费，只按日限量</span></td>
+      <td><span class="stars">★☆</span><span class="nt">国内合规，时政类强拒；技术内容不设额外限制</span></td>
+      <td><span class="stars">★★★☆</span><span class="nt">高峰期常提示繁忙，稳定性弱于豆包与 Gemini</span></td>
+      <td><span class="stars">★★★★</span><span class="nt">推理与代码强项，长文细节保留好</span></td>
+      <td><span class="stars">★★★★</span><span class="nt">PDF / Word / Excel / 图片 + 代码，暂不支持直接出 Office 文件</span></td>
+      <td><span class="stars">★</span><span class="nt">无原生连接器；MIT 开源可自建（含 GitHub MCP）</span></td>
+      <td><span class="stars">第二梯队中上</span><span class="nt">第三方口径：V4.1-Flash 文本榜约第 40 名档</span></td>
+      <td class="narrow"><span class="yes">有</span></td>
+      <td class="narrow"><span class="yes">有</span></td>
+    </tr>
+
+    <tr>
+      <td class="col1"><span class="m">Kimi</span><span class="v">月之暗面 · K3.1 Pro / K3.2 Flash</span></td>
+      <td><span class="stars">★★★★</span><span class="nt">免费额度足、长文本不限次数；高峰排队明显</span></td>
+      <td><span class="stars">★★</span><span class="nt">国内合规；文档类敏感词处理偏保守</span></td>
+      <td><span class="stars">★★★☆</span><span class="nt">长文档解析时首字慢，之后流畅</span></td>
+      <td><span class="stars">★★★★☆</span><span class="nt">超长文档、多文件对照是强项，细节召回好</span></td>
+      <td><span class="stars">★★★★★</span><span class="nt">长 PDF / 多文件 / 表格摘要与对比做得好；支持 1M 上下文</span></td>
+      <td><span class="stars">★☆</span><span class="nt">无官方连接器；开源权重可本地接 MCP / API</span></td>
+      <td><span class="stars">中国模型第一梯队</span><span class="nt">第三方口径：K3.1 Pro 约 1488 分，开源模型中最高之一</span></td>
+      <td class="narrow"><span class="yes">有</span></td>
+      <td class="narrow"><span class="yes">有</span></td>
+    </tr>
+
+    <tr>
+      <td class="col1"><span class="m">通义千问 Qwen</span><span class="v">阿里 · Qwen4-Max / Qwen3.8-Max</span></td>
+      <td><span class="stars">★★★★</span><span class="nt">网页与 APP 免费额度大；开源小参数版本可自部署</span></td>
+      <td><span class="stars">★★</span><span class="nt">国内合规标准档</span></td>
+      <td><span class="stars">★★★★☆</span><span class="nt">国内节点响应快，重度使用较稳</span></td>
+      <td><span class="stars">★★★★</span><span class="nt">多语言与结构化输出强；长链指令一般</span></td>
+      <td><span class="stars">★★★★</span><span class="nt">PDF / 表格 / 图片，可生成 PPT 与图表</span></td>
+      <td><span class="stars">★</span><span class="nt">无原生连接器；API 通用性好，自建成本低</span></td>
+      <td><span class="stars">第二梯队中上</span><span class="nt">第三方口径：Qwen4-Max 综合分约中游</span></td>
+      <td class="narrow"><span class="yes">有</span></td>
+      <td class="narrow"><span class="yes">有</span></td>
+    </tr>
+
+    <tr>
+      <td class="col1"><span class="m">智谱 GLM</span><span class="v">Z.ai · GLM-5.4 / 免费 GLM-4.7-Flash</span></td>
+      <td><span class="stars">★★★★</span><span class="nt">多款 Flash 模型 API 标价 0 元；Chat 端免费额度可观</span></td>
+      <td><span class="stars">★★</span><span class="nt">国内合规标准档</span></td>
+      <td><span class="stars">★★★★</span><span class="nt">Flash 系延迟低</span></td>
+      <td><span class="stars">★★★☆</span><span class="nt">中文结构化任务好，复杂推理略逊</span></td>
+      <td><span class="stars">★★★☆</span><span class="nt">PDF / 图片 / 表格；能出图与视频（CogVideo）</span></td>
+      <td><span class="stars">★</span><span class="nt">无原生连接器；开源权重可本地部署</span></td>
+      <td><span class="stars">第二梯队</span><span class="nt">未核实具体名次</span></td>
+      <td class="narrow"><span class="yes">有</span></td>
+      <td class="narrow"><span class="yes">有</span></td>
+    </tr>
+
+    <tr>
+      <td class="col1"><span class="m">腾讯元宝</span><span class="v">腾讯 · 混元 + 双模型接入</span></td>
+      <td><span class="stars">★★★★★</span><span class="nt">免费，且可切换混元与其他模型作答</span></td>
+      <td><span class="stars">★★</span><span class="nt">国内合规最严一档</span></td>
+      <td><span class="stars">★★★★☆</span><span class="nt">微信生态内调用快、链路稳</span></td>
+      <td><span class="stars">★★★☆</span><span class="nt">日常问答好，长链任务一般</span></td>
+      <td><span class="stars">★★★☆</span><span class="nt">微信文件 / 文档可直接读，Office 兼容中等</span></td>
+      <td><span class="stars">★</span><span class="nt">无原生连接器</span></td>
+      <td><span class="stars">第二梯队下</span><span class="nt">未核实具体名次</span></td>
+      <td class="narrow"><span class="yes">有</span></td>
+      <td class="narrow"><span class="yes">有</span></td>
+    </tr>
+
+    <tr>
+      <td class="col1"><span class="m">MiniMax</span><span class="v">MiniMax · M4 / 海螺</span></td>
+      <td><span class="stars">★★★☆</span><span class="nt">免费额度中等，语音与视频功能另算</span></td>
+      <td><span class="stars">★★</span><span class="nt">国内合规标准档</span></td>
+      <td><span class="stars">★★★★</span><span class="nt">响应快</span></td>
+      <td><span class="stars">★★★</span><span class="nt">创作类强，复杂指令一般</span></td>
+      <td><span class="stars">★★★</span><span class="nt">文档基础支持，多媒体生成是特色</span></td>
+      <td><span class="stars">★</span><span class="nt">无</span></td>
+      <td><span class="stars">第二梯队下</span><span class="nt">未核实具体名次</span></td>
+      <td class="narrow"><span class="yes">有</span></td>
+      <td class="narrow"><span class="yes">有</span></td>
+    </tr>
+
+    <tr>
+      <td class="col1"><span class="m">阶跃 Step</span><span class="v">StepFun · Step 5</span></td>
+      <td><span class="stars">★★★</span><span class="nt">免费版可用，高级功能需订阅</span></td>
+      <td><span class="stars">★★</span><span class="nt">国内合规标准档</span></td>
+      <td><span class="stars">★★★★</span><span class="nt">响应快、并发稳</span></td>
+      <td><span class="stars">★★★</span><span class="nt">多模态理解不错，纯文本推理中游</span></td>
+      <td><span class="stars">★★★</span><span class="nt">图片 / 文档基础读取</span></td>
+      <td><span class="stars">★</span><span class="nt">无</span></td>
+      <td><span class="stars">第二梯队下</span><span class="nt">未核实具体名次</span></td>
+      <td class="narrow"><span class="yes">有</span></td>
+      <td class="narrow"><span class="yes">有</span></td>
+    </tr>
+
+    <tr>
+      <td class="col1"><span class="m">文心一言 ERNIE</span><span class="v">百度 · 版本未核到</span></td>
+      <td><span class="stars">★★★☆</span><span class="nt">免费版功能完整，深度搜索与生图另行限量</span></td>
+      <td><span class="stars">★☆</span><span class="nt">审核最严的一档，敏感词触发率高</span></td>
+      <td><span class="stars">★★★★</span><span class="nt">国内节点快</span></td>
+      <td><span class="stars">★★★</span><span class="nt">中文常识好，长文多步任务偏弱</span></td>
+      <td><span class="stars">★★★☆</span><span class="nt">Word / PDF / 图片，能出文档</span></td>
+      <td><span class="stars">★</span><span class="nt">无</span></td>
+      <td><span class="stars">第二梯队下</span><span class="nt">未核实具体名次</span></td>
+      <td class="narrow"><span class="yes">有</span></td>
+      <td class="narrow"><span class="yes">有</span></td>
+    </tr>
+
+    <tr class="group"><td colspan="10">国外阵营</td></tr>
+
+    <tr>
+      <td class="col1"><span class="m">ChatGPT</span><span class="v">OpenAI · 免费 GPT-6 Luna / 付费 GPT-6.3 Astra</span></td>
+      <td><span class="stars">★★★★★</span><span class="nt">文本对话不限量（有反滥用兜底）；上传、图像、语音、深度研究各自限量</span></td>
+      <td><span class="stars">★★★☆</span><span class="nt">过滤边界清楚、误伤少；医疗与自伤类强制安全提示，创作尺度中等偏保守</span></td>
+      <td><span class="stars">★★★★☆</span><span class="nt">稳定，高峰期免费版限速降级</span></td>
+      <td><span class="stars">★★★★★</span><span class="nt">长文与多步骤指令的细节保留最好的一档</span></td>
+      <td><span class="stars">★★★★★</span><span class="nt">PDF / Word / Excel / PPT / 图片 / 代码，可导出表格与文件</span></td>
+      <td><span class="stars">★★★★☆</span><span class="nt">设置 → Apps → GitHub 授权即可读仓库、问代码、按 PR 事件触发；Business 计划另含 GitHub 连接</span></td>
+      <td><span class="stars">第一梯队 · 榜首级</span><span class="nt">第三方口径：GPT-6.3 Astra 约 1552，文本榜 #1</span></td>
+      <td class="narrow"><span class="yes">有</span></td>
+      <td class="narrow"><span class="yes">有</span></td>
+    </tr>
+
+    <tr>
+      <td class="col1"><span class="m">Claude</span><span class="v">Anthropic · 免费 Sonnet 5.6 / 付费 Opus 5.x、Fable 5.x</span></td>
+      <td><span class="stars">★★★★</span><span class="nt">5 小时滚动窗口 + 周上限，无固定条数；免费已含文件生成、Artifacts、5 个项目</span></td>
+      <td><span class="stars">★★★★</span><span class="nt">原则式拒答，收口早但解释清楚；长文改写不易越界</span></td>
+      <td><span class="stars">★★★☆</span><span class="nt">长输出稳，重度使用限流最明显</span></td>
+      <td><span class="stars">★★★★★</span><span class="nt">多文件、超长上下文一致性最强之一</span></td>
+      <td><span class="stars">★★★★</span><span class="nt">PDF / Word / Excel / 代码，20 件/对话；压缩包需先解开</span></td>
+      <td><span class="stars">★★★★★</span><span class="nt">Connectors → GitHub 授权选仓库；Team 可装 Claude GitHub App；Claude Code 云端会话 + GitHub Actions 里 @claude</span></td>
+      <td><span class="stars">第一梯队 · 前五</span><span class="nt">第三方口径：Opus 5.5/5.6 约 1503–1507，Agent 任务净改善第一（约 34.9%）</span></td>
+      <td class="narrow"><span class="yes">有</span></td>
+      <td class="narrow"><span class="yes">有</span></td>
+    </tr>
+
+    <tr>
+      <td class="col1"><span class="m">Gemini</span><span class="v">Google · 免费自动路由 / 付费 4 Carbon、Argon、Neon</span></td>
+      <td><span class="stars">★★★★★</span><span class="nt">按算力配额、5 小时刷新 + 周上限；免费含图像生成、Deep Research、Canvas、Live</span></td>
+      <td><span class="stars">★★★</span><span class="nt">英文场景宽松，中文敏感话题偏保守</span></td>
+      <td><span class="stars">★★★★☆</span><span class="nt">首字快，Flash 档更快</span></td>
+      <td><span class="stars">★★★★☆</span><span class="nt">强；付费 1M 上下文，免费仅 32k</span></td>
+      <td><span class="stars">★★★★</span><span class="nt">PDF / 图片 / 音视频 / Workspace 文件；免费额度卡得紧</span></td>
+      <td><span class="stars">★★☆</span><span class="nt">无官方 GitHub 连接器；靠 Gemini CLI / Antigravity / managed MCP 自行接</span></td>
+      <td><span class="stars">第一梯队 · 前五</span><span class="nt">第三方口径：Gemini 4 Carbon 约 1527，多个版本挤满前十</span></td>
+      <td class="narrow"><span class="yes">有</span></td>
+      <td class="narrow"><span class="yes">有</span></td>
+    </tr>
+
+    <tr>
+      <td class="col1"><span class="m">Grok</span><span class="v">xAI · 免费限量 / Premium 解锁最新模型</span></td>
+      <td><span class="stars">★★☆</span><span class="nt">免费只给有限 Chat 请求，最新模型在付费档</span></td>
+      <td><span class="stars">★☆</span><span class="nt">过滤最松，敢聊灰色话题，但中文时政仍会拒</span></td>
+      <td><span class="stars">★★★★</span><span class="nt">响应快</span></td>
+      <td><span class="stars">★★★☆</span><span class="nt">中上，长文一致性弱于前四家</span></td>
+      <td><span class="stars">★★★</span><span class="nt">图片、PDF 支持有限</span></td>
+      <td><span class="stars">★☆</span><span class="nt">无官方连接器，仅 API</span></td>
+      <td><span class="stars">第二梯队</span><span class="nt">未核实具体名次</span></td>
+      <td class="narrow"><span class="yes">有</span></td>
+      <td class="narrow"><span class="yes">有</span></td>
+    </tr>
+
+    <tr>
+      <td class="col1"><span class="m">Meta AI</span><span class="v">Meta · Muse 系</span></td>
+      <td><span class="stars">★★★★</span><span class="nt">完全免费、无订阅门槛</span></td>
+      <td><span class="stars">★★</span><span class="nt">过滤中等偏松，中文场景仍偏保守</span></td>
+      <td><span class="stars">★★★★</span><span class="nt">响应快，生态内调用稳</span></td>
+      <td><span class="stars">★★★☆</span><span class="nt">创造力好，复杂多步任务一般</span></td>
+      <td><span class="stars">★★★</span><span class="nt">以图片理解为主，Office 文档弱</span></td>
+      <td><span class="stars">★</span><span class="nt">无</span></td>
+      <td><span class="stars">第一梯队边缘 · 前五</span><span class="nt">第三方口径：Muse Wonder 约 1515，文本榜 #5</span></td>
+      <td class="narrow"><span class="yes">有</span></td>
+      <td class="narrow"><span class="yes">有</span></td>
+    </tr>
+
+    <tr>
+      <td class="col1"><span class="m">Mistral Le Chat</span><span class="v">Mistral AI · 欧洲阵营</span></td>
+      <td><span class="stars">★★★★</span><span class="nt">免费额度宽松，适合日常高频</span></td>
+      <td><span class="stars">★★☆</span><span class="nt">受欧洲合规约束，过滤中庸</span></td>
+      <td><span class="stars">★★★★★</span><span class="nt">速度最快的一档（欧洲节点）</span></td>
+      <td><span class="stars">★★★</span><span class="nt">中等</span></td>
+      <td><span class="stars">★★★</span><span class="nt">PDF / 图片 / 代码基础支持</span></td>
+      <td><span class="stars">★</span><span class="nt">无</span></td>
+      <td><span class="stars">第二梯队</span><span class="nt">未核实具体名次</span></td>
+      <td class="narrow"><span class="yes">有</span></td>
+      <td class="narrow"><span class="yes">有</span></td>
+    </tr>
+
+    <tr>
+      <td class="col1"><span class="m">Microsoft Copilot</span><span class="v">微软 · 产品型（底层多模型）</span></td>
+      <td><span class="stars">★★★★</span><span class="nt">有免费档；具体额度官方不公布</span></td>
+      <td><span class="stars">★★★</span><span class="nt">企业级合规过滤，误伤率中等</span></td>
+      <td><span class="stars">★★★★</span><span class="nt">稳定，Office 内嵌体验好</span></td>
+      <td><span class="stars">★★★☆</span><span class="nt">办公场景指令最贴合，开放式任务一般</span></td>
+      <td><span class="stars">★★★★★</span><span class="nt">Word / Excel / PPT / Teams 原生打通，办公格式最强</span></td>
+      <td><span class="stars">★★★</span><span class="nt">经 Copilot Studio / M365 agents 接 MCP 与 Graph API，非一键授权</span></td>
+      <td><span class="stars">不适用</span><span class="nt">产品型，不参与模型单挑榜</span></td>
+      <td class="narrow"><span class="yes">有</span></td>
+      <td class="narrow"><span class="yes">有</span></td>
+    </tr>
+
+    <tr>
+      <td class="col1"><span class="m">Perplexity</span><span class="v">产品型（检索 + 多模型路由）</span></td>
+      <td><span class="stars">★★★☆</span><span class="nt">基础检索近乎不限；Pro 搜索 3 次/天、Research 1 次/月</span></td>
+      <td><span class="stars">★★★</span><span class="nt">以引用来源为准，敏感话题会转成检索摘要</span></td>
+      <td><span class="stars">★★★★☆</span><span class="nt">检索响应快</span></td>
+      <td><span class="stars">★★★</span><span class="nt">擅长检索式追问，长文生成一般</span></td>
+      <td><span class="stars">★★★</span><span class="nt">文件上传有限制，偏网页内容</span></td>
+      <td><span class="stars">★</span><span class="nt">无</span></td>
+      <td><span class="stars">不适用</span><span class="nt">产品型，不参与模型单挑榜</span></td>
+      <td class="narrow"><span class="yes">有</span></td>
+      <td class="narrow"><span class="yes">有</span></td>
+    </tr>
+
+  </tbody>
+</table>
+</div>
+
+<h2>二、免费版到底给多少 <small>同一维度横向看，差距比模型能力更影响体感</small></h2>
+<table class="small">
+  <thead><tr><th>产品</th><th>免费档运行的模型</th><th>免费版限制方式</th><th>免费用户拿不到的</th></tr></thead>
+  <tbody>
+    <tr><td>ChatGPT</td><td>GPT-6 Luna（附 GPT-5 Thinking Mini）</td><td>文本对话不限量；上传、图像、语音、深度研究各自限额</td><td>GPT-6 Sol / 6.1 / 6.2 / 6.3 Astra</td></tr>
+    <tr><td>Claude</td><td>Sonnet 5.6</td><td>5 小时滚动窗口 + 周上限，无固定条数</td><td>Opus 系、Fable 系</td></tr>
+    <tr><td>Gemini</td><td>自动路由（Helium / 轻量档）</td><td>按算力计：5 小时刷新一次，叠加周上限，上下文 32k</td><td>Gemini 4 Neon / Carbon，1M 上下文</td></tr>
+    <tr><td>DeepSeek</td><td>V4.1-Flash</td><td>按日限量（官方未公布具体条数）</td><td>无消费级付费档，等同于免费即全部</td></tr>
+    <tr><td>Grok</td><td>未具名</td><td>「有限 Chat 请求」</td><td>最新 Grok 模型（Premium）</td></tr>
+    <tr><td>Microsoft Copilot</td><td>官方未公布</td><td>官方未公布定量，付费档只承诺「更高用量」</td><td>—</td></tr>
+    <tr><td>Perplexity</td><td>自动选择</td><td>Pro 搜索 3 次/天、Research 1 次/月</td><td>更高频 Pro 搜索、无限 Research</td></tr>
+    <tr><td>国内阵营</td><td>豆包 Seed / Kimi K3.x / Qwen4 / GLM / 混元 等</td><td>普遍「功能全给、按次数或排队限流」，少有硬订阅墙</td><td>高峰期优先队列、更长上下文、企业级导出</td></tr>
+  </tbody>
+</table>
+
+<h2>三、GitHub 连接能力矩阵 <small>你点名要的维度，单独拆开看</small></h2>
+<table class="small">
+  <thead><tr><th>产品</th><th>连接方式</th><th>能做什么</th><th>顺畅度</th></tr></thead>
+  <tbody>
+    <tr><td>Claude</td><td>Connectors → GitHub 授权（选仓库）；Team/Enterprise 装 Claude GitHub App</td><td>读代码与 issue、改文件、在 GitHub Actions 里 @claude、Claude Code 云端会话直接开 PR</td><td>★★★★★ 授权链路最完整</td></tr>
+    <tr><td>ChatGPT</td><td>设置 → Apps → GitHub，OAuth 授权</td><td>搜索仓库、读代码、就代码库问答、按 PR 事件触发任务；Business 计划可团队级连接</td><td>★★★★☆ 个人版几步搞定</td></tr>
+    <tr><td>Gemini</td><td>无官方连接器；Gemini CLI / Antigravity / managed MCP</td><td>在终端或 IDE 侧读写仓库，需自己配 MCP 与凭据</td><td>★★☆ 能用但不顺手</td></tr>
+    <tr><td>Microsoft Copilot</td><td>Copilot Studio / M365 agents 接 MCP、Graph API；GitHub 侧有 Copilot 原生（Issue 指派、@copilot）</td><td>Issue 指派给 Copilot、PR 里 @copilot 让它改代码、Copilot code review</td><td>★★★☆ 偏工程向，需管理员配置</td></tr>
+    <tr><td>国内阵营（豆包 / DeepSeek / Kimi / Qwen / GLM 等）</td><td>均无官方 GitHub 连接器</td><td>只能走自家 API 或自建 MCP / 脚本；开源权重可本地跑</td><td>★ 需自己搭</td></tr>
+    <tr><td>任意 Agent</td><td>GitHub 官方 MCP server（托管版 OAuth，或本地 <code>@github/github-mcp-server</code> + PAT）</td><td>统一给所有支持 MCP 的客户端用，读写仓库、issue、PR</td><td>★★★★ 通用兜底方案</td></tr>
+  </tbody>
+</table>
+
+<h2>四、按场景怎么选 <small>看完表格的实际结论</small></h2>
+<div class="cards">
+  <div class="card"><div class="t">只要有 APP 能随手用</div><div class="d">豆包、DeepSeek、腾讯元宝、Kimi 都在国内网络下开箱可用；<b>豆包最稳</b>，DeepSeek 最舍得给免费额度。</div></div>
+  <div class="card"><div class="t">要喂长文档 / 多文件</div><div class="d"><b>Kimi</b> 与 <b>Claude</b> 第一档；ChatGPT 次之；国内其他产品在超长 PDF 上容易断章。</div></div>
+  <div class="card"><div class="t">要接 GitHub 干活</div><div class="d">优先 <b>Claude</b>（连接器 + Actions + Code），其次 <b>ChatGPT</b>；国内模型都需要自建 MCP。</div></div>
+  <div class="card"><div class="t">要办公文件往返</div><div class="d"><b>Microsoft Copilot</b> 在 Office 里最顺；跨格式转换与导出看 <b>ChatGPT</b>。</div></div>
+  <div class="card"><div class="t">在意竞技场分数</div><div class="d">第一梯队稳定在 <b>GPT-6.3 Astra、Gemini 4 系、Claude Opus 5.x</b>；中国模型里 <b>Kimi K3.1 Pro</b> 最靠前。</div></div>
+  <div class="card"><div class="t">敏感内容尺度</div><div class="d">想少被拦：Grok、Mistral 最松；想稳妥合规：豆包、元宝、文心。这一列直接反向影响「敢不敢答」。</div></div>
+</div>
+
+<footer>
+  <p><b>数据说明</b>：免费档模型与限制方式取自厂商定价 / 帮助页的公开描述，并经 2026-12-25 至 12-28 的第三方汇总交叉核对；APP 与网页端为逐家确认的硬事实；GitHub 连接方式取自各厂商连接器文档与 2026-10 的集成说明。</p>
+  <p><b>竞技场一列的口径</b>：lmarena.ai 官方榜本次访问被拒（503），因此改用第三方转述的分数区间，并只保留多源一致的数值；无法交叉验证的一律写「未核实」，不给虚构名次。要看实时榜请直接访问 lmarena.ai。</p>
+  <p><b>免责</b>：★ 评分为编辑判断，非标准化实测；模型版本按周迭代，表中版本号会落后于厂商最新发布，采购或迁移前请以官方页面复核。</p>
+</footer>
+</div>
+</body>
+</html>
