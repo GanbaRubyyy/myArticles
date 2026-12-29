@@ -35,6 +35,11 @@
   .item .sum{margin:0;color:var(--sub);font-size:14px}
   .item .foot{margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12px;color:var(--sub)}
   .tag{background:#fbf7ee;border:1px solid #eee3cd;border-radius:6px;padding:2px 8px;color:#8a6a3a;font-weight:600}
+  .urlline{margin-top:10px;background:#f7f3ea;border:1px solid var(--line);border-radius:8px;padding:8px 11px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;color:#5a4326;
+    word-break:break-all;line-height:1.6}
+  .urlline a{color:#5a4326;text-decoration:none;border-bottom:1px dashed #cfbb9a}
+  .urlline a:hover{color:var(--accent);border-bottom-color:var(--accent)}
   .more{margin-left:auto;color:var(--accent);font-weight:700}
 
   .about{margin-top:34px;background:#fbf7ee;border:1px solid #ead9b8;border-radius:12px;
@@ -112,17 +117,18 @@
 
 <h2 class="sec" style="margin-top:32px">链接收藏 <span style="text-transform:none;letter-spacing:0;color:var(--sub);font-weight:400">外部站点，仅存书签不转存内容</span></h2>
 <div class="list">
-  <a class="item" href="https://www.hola.com.tw/survey?siteId=1BV1" target="_blank" rel="noopener noreferrer">
+  <div class="item">
     <span class="idx">LINK</span>
-    <h3>HOLA 特力和乐 · 线上问卷 <span style="font-size:13px;color:var(--gold)">↗</span></h3>
-    <p class="sum">hola.com.tw/survey?siteId=1BV1 —— 台湾家居品牌 HOLA（特力和乐）的线上问卷 / 活动表单页，作为书签收藏。该站点对机房 IP 返回 403，无法抓取正文，因此此处只留链接、不转存页面内容。</p>
+    <h3><a href="https://www.hola.com.tw/survey?siteId=1BV1" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">HOLA 特力和乐 · 线上问卷</a> <span style="font-size:13px;color:var(--gold)">↗</span></h3>
+    <p class="sum">台湾家居品牌 HOLA（特力和乐）的线上问卷 / 活动表单页，作为书签收藏。该站点对机房 IP 返回 403，无法抓取正文，因此此处只留链接、不转存页面内容。</p>
+    <div class="urlline"><a href="https://www.hola.com.tw/survey?siteId=1BV1" target="_blank" rel="noopener noreferrer">https://www.hola.com.tw/survey?siteId=1BV1</a></div>
     <div class="foot">
       <span class="tag">外部链接</span>
       <span class="tag">问卷 / 表单</span>
       <span class="tag">hola.com.tw</span>
-      <span class="more">打开 ↗</span>
+      <a class="more" href="https://www.hola.com.tw/survey?siteId=1BV1" target="_blank" rel="noopener noreferrer" style="text-decoration:none">打开 ↗</a>
     </div>
-  </a>
+  </div>
 </div>
 
 <div class="about">
