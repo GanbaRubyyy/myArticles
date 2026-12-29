@@ -89,10 +89,18 @@
     body{font-size:14.5px}
   }
   @media print{
-    body{background:#fff}
-    .tblwrap{overflow:visible}
-    table.matrix{min-width:0;font-size:10px}
-    table.matrix td.col1,table.matrix th.col1{position:static}
+    @page{size:A4 landscape;margin:10mm}
+    body{background:#fff;font-size:11px}
+    .tblwrap{overflow:visible;border-radius:0}
+    table.matrix{min-width:0;font-size:9.5px;line-height:1.45}
+    table.matrix td.col1,table.matrix th.col1{position:static;box-shadow:none}
+    table.matrix thead th{font-size:9px;padding:6px 6px}
+    table.matrix td{padding:7px 6px}
+    .badges,.notice ol,.legend{font-size:11px}
+    h2{page-break-after:avoid}
+    tr{page-break-inside:avoid}
+    nav.top{display:none}
+    #s1{page-break-before:always}
   }
 </style>
 </head>
@@ -132,7 +140,7 @@
   <span><b>未核实</b> 无可靠公开数据</span>
 </div>
 
-<h2>一、总览对照表 <small>国内在上、国外在下，两段都按综合印象排序</small></h2>
+<h2 id="s1">一、总览对照表 <small>国内在上、国外在下，两段都按综合印象排序</small></h2>
 <div class="tblwrap">
 <table class="matrix">
   <thead>
